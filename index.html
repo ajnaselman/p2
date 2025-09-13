@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D Vizualizacije</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Raleway:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Raleway',sans-serif;color:#222;background:#fff;overflow-x:hidden;}
+
+/* NAVBAR */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 20px 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(12px);
+  z-index: 1000;
+}
+
+.navbar .logo img{
+  height:50px;
+  width:50px;
+  border-radius:50%;
+  object-fit:cover;
+  border:2px solid #111;
+}
+
+.navbar .nav-links{
+  list-style:none;
+  display:flex;
+  gap:30px;
+}
+
+.navbar .nav-links li a{
+  text-decoration:none;
+  color:#111;
+  font-weight:600;
+  letter-spacing:1px;
+  position:relative;
+}
+
+.navbar .nav-links li a::after{
+  content:"";
+  position:absolute;
+  bottom:-4px;
+  left:0;
+  width:0%;
+  height:2px;
+  background:#111;
+  transition:.3s;
+}
+
+.navbar .nav-links li a:hover::after{
+  width:100%;
+}
+
+/* Hamburger */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap:5px;
+  cursor: pointer;
+}
+
+.hamburger span {
+  width:22px;
+  height:3px;
+  background:#111;
+  transition: all 0.3s ease;
+}
+
+/* HERO */
+.hero {
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.slides img {
+  position: absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:none;
+}
+
+.slides img.active { display:block; }
+
+.overlay {
+  position:absolute;
+  inset:0;
+  background: rgba(0,0,0,0.35);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:0 20px;
+}
+
+.overlay h1 {
+  font-family:'Montserrat',sans-serif;
+  font-size:3.5rem;
+  font-weight:700;
+  color:#fff;
+  text-shadow:0 4px 12px rgba(0,0,0,0.6);
+  margin-bottom:20px;
+  opacity:0;
+  transform:translateX(-100px);
+  transition:1s ease;
+}
+
+.overlay p {
+  font-size:1.3rem;
+  color:#f5f5f5;
+  margin-bottom:30px;
+  opacity:0;
+  transform:translateX(100px);
+  transition:1s ease;
+}
+
+.overlay a {
+  padding:14px 32px;
+  border:2px solid #fff;
+  border-radius:50px;
+  color:#fff;
+  font-weight:600;
+  text-decoration:none;
+  opacity:0;
+  transform:translateY(50px);
+  transition:1s ease;
+}
+
+.overlay a:hover {
+  background:#fff;
+  color:#111;
+}
+
+/* MEDIA QUERIES */
+@media(max-width:768px){
+  .hamburger { display:flex; }
+
+  .nav-links {
+    position:absolute;
+    top:70px;
+    right:10px;
+    flex-direction:column;
+    background:#fff;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.1);
+    
+    opacity:0;
+    visibility:hidden;
+    transform:translateY(-20px);
+    transition: all 0.3s ease;
+  }
+
+  .nav-links.active {
+    opacity:1;
+    visibility:visible;
+    transform:translateY(0);
+  }
+
+  .hero .overlay h1 { font-size:2rem; }
+  .hero .overlay p { font-size:1rem; }
+  .hero .overlay a { padding:10px 24px; font-size:.9rem; }
+}
+
+@media(max-width:480px){
+  .navbar { padding:10px 15px; }
+  .nav-links { padding:15px; right:5px; }
+  .hamburger span { width:20px; }
+  .hero .overlay h1 { font-size:1.5rem; }
+  .hero .overlay p { font-size:.9rem; }
+  .hero .overlay a { padding:8px 20px; font-size:.8rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="logo"><img src="vizijalogo.jpg" alt="Logo"></div>
+  <ul class="nav-links">
+    <li><a href="#">Početna</a></li>
+    <li><a href="#usluge">Usluge</a></li>
+    <li><a href="#proces">Proces</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
+  </ul>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="slides">
+    <img src="slika1.png" class="active" alt="">
+    <img src="slika2.png" alt="">
+    <img src="slika3.png" alt="">
+    <img src="Image(gh5).png" alt="">
+  </div>
+  <div class="overlay">
+    <h1>Vaš prostor, naš dizajn – sve na jednom mjestu.</h1>
+    <p>3D vizualizacije · Adaptacija · Namještaj po mjeri</p>
+    <a href="#kontakt">Kontaktirajte nas</a>
+  </div>
+</section>
+
+<script>
+// Slider automatski
+const slides = document.querySelectorAll('.slides img');
+let cur = 0;
+setInterval(()=>{
+  slides[cur].classList.remove('active');
+  cur = (cur+1)%slides.length;
+  slides[cur].classList.add('active');
+},4000);
+
+// Overlay ulazi s strane
+window.addEventListener('load', ()=>{
+  const h1 = document.querySelector('.overlay h1');
+  const p = document.querySelector('.overlay p');
+  const a = document.querySelector('.overlay a');
+  h1.style.opacity='1'; h1.style.transform='translateX(0)';
+  p.style.opacity='1'; p.style.transform='translateX(0)';
+  a.style.opacity='1'; a.style.transform='translateY(0)';
+});
+
+// Hamburger toggle (zatvoren po defaultu)
+const hamburger = document.querySelector('.hamburger');
+const navLinks = document.querySelector('.nav-links');
+
+hamburger.addEventListener('click', () => {
+  navLinks.classList.toggle('active');
+});
+
+// Zatvaranje menija na klik linka
+document.querySelectorAll('.nav-links li a').forEach(link => {
+  link.addEventListener('click', () => navLinks.classList.remove('active'));
+});
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
